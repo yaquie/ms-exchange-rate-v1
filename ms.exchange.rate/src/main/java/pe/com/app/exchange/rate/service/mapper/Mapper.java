@@ -1,10 +1,8 @@
 package pe.com.app.exchange.rate.service.mapper;
 
-import pe.com.app.exchange.rate.model.TransaccionResponse;
-import pe.com.app.exchange.rate.model.Transaccion;
-
-@org.mapstruct.Mapper(componentModel = "spring")
+/**
+ * MapStruct was removed from the project (it was unused).
+ * This placeholder can be deleted.
+ */
 public interface Mapper {
-
-    TransaccionResponse convert(Transaccion transaccion);
 }

@@ -1,15 +1,19 @@
 package pe.com.app.exchange.rate.util;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import jakarta.enterprise.context.ApplicationScoped;
 
-@Component
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+import org.eclipse.microprofile.config.inject.ConfigProperty;
+
+@ApplicationScoped
+@RegisterForReflection
 public class PropertiesExterno {
-	
-	@Value("${rate.cuppon.discount}")
+
+	@ConfigProperty(name = "rate.cuppon.discount", defaultValue = "0.005")
 	private String discount;
-	
-	@Value("${rate.cuppon}")
+
+	@ConfigProperty(name = "rate.cuppon", defaultValue = "ABC")
 	private String cuppon;
 
 	public String getDiscount() {
@@ -19,8 +23,4 @@ public class PropertiesExterno {
 	public String getCuppon() {
 		return cuppon;
 	}
-
-	
-	
-
 }

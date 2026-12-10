@@ -2,19 +2,40 @@ package pe.com.app.exchange.rate.client;
 
 import java.util.Map;
 
-import io.reactivex.Flowable;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
+import io.smallrye.mutiny.Uni;
+import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 
-@Component
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+/**
+ * Exchange rates API client.
+ * Replaces the old RestTemplate-based implementation with the
+ * Quarkus/MicroProfile REST Client.
+ */
+@RegisterRestClient(configKey = "exchange-rates-api")
+@ApplicationScoped
+@RegisterForReflection
 public class ApiClient {
 
-	public Flowable<Map<String, Double>> getApiClient() {
-		String uri = "http://localhost:9797/api/exchange/rates";
-		RestTemplate template = new RestTemplate();
-		Map<String, Double>  response = template.getForObject(uri, Map.class);
-		return Flowable.just(response);
-	}	
-	
+	@Inject
+	@RestClient
+	ExchangeRatesRestClient restClient;
+
+	/**
+	 * REST client interface for the external exchange rates API.
+	 */
+	@RegisterRestClient(configKey = "exchange-rates-api")
+	public interface ExchangeRatesRestClient {
+		@jakarta.ws.rs.GET
+		@jakarta.ws.rs.Path("/api/exchange/rates")
+		Uni<java.util.Map<String, Double>> getRates();
+	}
+
+	public Uni<Map<String, Double>> getApiClient() {
+		return restClient.getRates();
+	}
 }

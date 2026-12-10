@@ -1,6 +1,6 @@
 package pe.com.app.exchange.rate.util;
 
-public class DomainExceptions extends Throwable{
+public class DomainExceptions extends RuntimeException{
 	private String code;
 	private String message;
 	
